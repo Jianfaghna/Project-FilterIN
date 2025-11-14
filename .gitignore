@@ -1,0 +1,6 @@
+credentials.json
+*.json
+
+cobabot.py
+
+.env

@@ -1,0 +1,31 @@
+Ini adalah struktur proyek aplikasi web Filterin. Web Filterin merupakan aplikasi web yang terhubung ke Google Sheet untuk mengelola data kendala order pelanggan. Berikut rincian struktur file nya:
+
+1. Folder Utama
+
+* `app.py`
+    Ini adalah file utama pada aplikasi web Filterin dengan Flask. File ini berisi kode Python yang menjalankan server web, yang berfungsi untuk mengatur route (URL), menangani logika backend (seperti login pengguna), menghubungkan ke Google Sheets untuk membaca dan menulis data, dll.
+
+* `credentials.json`
+    File ini sangat penting, yang berisi kunci API Google (Google API credentials). File app.py menggunakan file ini untuk mengautentikasi dan mendapatkan izin mengakses serta mengubah data di Google Sheet yang terintegrasi.
+
+* `cobabot.py`
+    File ini digunakan untuk mengatur bot yang berfungsi sebagai progres pembuatan akun web dan pemberian IP untuk akses ke web.
+---
+
+2. Folder templates
+
+Folder ini berisi berbagai file HTML yang digunakan pada web Filterin, yang digunakan sebagai interface.
+
+* `base.html`:  Halaman sebagai template dasar yang digunakan untuk file lain yang akan mewarisi dari file ini agar memiliki tampilan (seperti sidebar dll) yang konsisten.
+* `index.html`: Halaman utama atau *landing page* (tetapi sudah tidak digunakan, digantikan dengan index.html).
+* `login.html`, `daftar.html`, `ganti_password.html`: Halaman-halaman yang terkait dengan autentikasi pengguna (masuk, mendaftar, ubah password).
+* `dashboard.html`, `tabel.html`, `upload.html`: Halaman inti aplikasi setelah pengguna login, sebagai tempat untuk menampilkan data dari Google Sheet.
+
+---
+
+3. Folder static
+
+Folder ini berisi file-file statis yang diakses langsung oleh browser pengguna.
+
+* `style.css`, `kendalamaster.css`: Fungsinya untuk mengatur tampilan visual dan layout (warna, font, tata letak) dari halaman HTML. Untuk kendalamaster.css hanya khusus tambahan untuk bagian sheet kendala master dan unsc
+* `script.js`: file JavaScript yang ebrfungsi untuk menambahkan interaktivitas di sisi klien (browser), membuat elemen halaman menjadi dinamis.

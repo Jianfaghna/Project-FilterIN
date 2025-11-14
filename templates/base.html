@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>{% block title %}FilterIN{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='kendalamaster.css') }}">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="{{ url_for('dashboard') }}" class="logo">
+            <i class="fa-solid fa-microchip logo-icon"></i>
+            <span class="logo-name">Filter<span class="logo-highlight">IN</span></span>
+
+            <div id="sidebar-toggle" class="sidebar-toggle-btn">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+        </a>
+
+        <div class="menu-content">
+            <ul class="menu-items">
+                <li class="item"><a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a></li>
+                <li class="item"><a href="{{ url_for('upload') }}"><i class="fa-solid fa-upload"></i><span>Upload Data</span></a></li>
+                
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-calendar-days"></i><span>PROYEKSI PS/RE 95%</span></a>
+                </li>
+
+                <li class="item">
+                    <a href="{{ url_for('kendala_master') }}"><i class="fa-solid fa-file-excel"></i><span>Sheet Kendala Master</span></a>
+                </li>
+                <li class="item">
+                    <a href="{{ url_for('unsc') }}"><i class="fa-solid fa-file-circle-question"></i><span>Sheet UNSC</span></a>
+                </li>
+
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-user-check"></i><span>Validasi ODP Full</span></a>
+                </li>
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-comment"></i><span>UNSC Manual</span></a>
+                </li>
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-house"></i><span>Order Tanam Tiang</span></a>
+                </li>
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-phone"></i><span>Validasi WO</span></a>
+                </li>
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-phone"></i><span>Reminding Failwa</span></a>
+                </li>
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-phone"></i><span>WO Late Manja</span></a>
+                </li>
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-phone"></i><span>Evaluasi Tagging</span></a>
+                </li>
+
+                <li class="item">
+                    <div class="submenu-item">
+                        <span><i class="fa-solid fa-cogs"></i>PROGRAM</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="#">IMPLEMENTASI DC REFURBISH</a></li>
+                        <li><a href="#">IMPLEMENTASI PASSIVE 1:2</a></li>
+                    </ul>
+                </li>
+
+                <li class="item">
+                    <div class="submenu-item">
+                        <span><i class="fa-solid fa-database"></i>DATA KPI</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="#">TTI</a></li>
+                        <li><a href="#">FFG</a></li>
+                        <li><a href="#">TTR FFG</a></li>
+                        <li><a href="#">UNSPEC</a></li>
+                        <li><a href="#">PS/RE</a></li>
+                    </ul>
+                </li>
+
+                <li class="item">
+                    <a href="#"><i class="fa-solid fa-gear"></i><span>REKON MATAM</span></a>
+                </li>
+                
+                <li class="item">
+                    <div class="submenu-item">
+                        <span><i class="fa-solid fa-table"></i>Tabel</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="{{ url_for('tabel', kelas='04') }}">BIMA MASTER</a></li>
+                        <li><a href="{{ url_for('tabel', kelas='05') }}">KPRO</a></li>
+                        <li><a href="{{ url_for('tabel', kelas='06') }}">BIMA</a></li>
+                    </ul>
+                </li>
+
+                <li class="item">
+                <div class="submenu-item">
+                        <span><i class="fa-solid fa-flag"></i>Laporan</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <ul class="submenu">
+                        <li><a href="{{ url_for('wokendala') }}">WO Kendala</a></li>
+                        <li><a href="{{ url_for('psretti') }}">PS RE</a></li>
+                        <li><a href="{{ url_for('datel') }}">Datel</a></li>
+                        <li><a href="{{ url_for('verifikasi_odp_full') }}">Verifikasi ODP FULL</a></li>
+                        <li><a href="{{ url_for('summary') }}"><i class="fa-solid fa-chart-simple"></i> Summary</a></li>
+                        <li><a href="{{ url_for('tati') }}"><i class="fa-solid fa-chart-simple"></i> TATI</a></li>
+                        <li><a href="{{ url_for('lapvalidasiodp') }}"><i class="fa-solid fa-chart-simple"></i> Laporan Validasi ODP</a></li>
+                        <li><a href="{{ url_for('newsummarykendala') }}"><i class="fa-solid fa-chart-simple"></i> NEW SUMMARY KENDALA</a></li>
+                </ul>
+                </li>
+            </ul>
+
+            <ul class="menu-items user-menu">
+                <li class="item"><a href="{{ url_for('ganti_password') }}"><i class="fa-solid fa-key"></i><span>Ganti Password</span></a></li>
+                <li class="item"><a href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="main-container" id="main-container">
+        <header class="main-header">
+            <div class="header-content">
+                {% if user_nama %}
+                <div class="header-user-info">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span>Selamat datang, <strong>{{ user_nama }}</strong></span>
+                </div>
+                {% endif %}
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            {% block content %}{% endblock %}
+
+        </div> 
+
+    </div> <div class="modal-overlay" id="logout-modal-overlay">
+        <div class="logout-modal">
+            <h2>Konfirmasi Logout</h2>
+            <p>Apakah Anda yakin ingin logout dari sesi ini?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-cancel" id="logout-cancel-btn">Batal</button>
+                <button class="modal-btn btn-confirm" id="logout-confirm-btn">Ya, Logout</button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+    {% block scripts_extra %}{% endblock %}
+</body>
+</html>

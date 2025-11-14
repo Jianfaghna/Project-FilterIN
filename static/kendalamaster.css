@@ -1,0 +1,152 @@
+:root {
+    --primary-color: #2c3e50; 
+    --success-color: #28a745; 
+    --success-hover-color: #218838;
+    --light-gray-color: #f8f8f8;
+    --border-color: #ddd;
+}
+
+/* Penyesuaian untuk tabel  */
+.editable-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-radius: 8px; 
+    overflow: hidden; 
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.editable-table th, 
+.editable-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.editable-table th {
+    background-color: var(--light-gray-color);
+    color: #555;
+    font-weight: 600; 
+}
+
+.editable-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Gaya untuk form di dalam tabel */
+.editable-table input[type="text"],
+.editable-table select {
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editable-table input[type="text"]:focus,
+.editable-table select:focus {
+    outline: none;
+    border-color: #34495e; 
+    box-shadow: 0 0 0 2px rgba(52, 73, 94, 0.2);
+}
+
+.editable-table .action-cell {
+    min-width: 100px;
+    text-align: center;
+}
+
+.save-btn {
+    padding: 8px 16px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.save-btn:hover {
+    background-color: var(--success-hover-color);
+}
+
+.editable-table .th-editable-dropdown {
+    min-width: 200px; 
+    width: 20%;        
+}
+
+.editable-table .th-editable-text {
+     min-width: 250px; 
+     width: 25%;
+}
+
+.editable-table td select {
+    min-width: 180px; 
+    width: 100%; 
+}
+
+.editable-table td input[type="text"] {
+     min-width: 230px;
+     width: 100%; 
+}
+
+.editable-table {
+    width: 100%;
+    white-space: nowrap; 
+}
+
+.editable-table th,
+.editable-table td {
+    max-width: 300px; 
+    overflow: hidden;         
+    text-overflow: ellipsis; 
+    padding: 12px 16px; 
+}
+
+/* Beri 'highlight' pada baris yang sedang disorot mouse */
+.editable-table tbody tr:hover {
+    background-color: #f5f5f5;
+    cursor: pointer;
+}
+
+/* Beri 'highlight' khusus */
+.editable-table tbody tr:hover td select,
+.editable-table tbody tr:hover td input[type="text"] {
+    background-color: #eef8ff; 
+    border-color: #007bff;   
+}
+
+.controls-bar {
+    position: sticky; 
+    bottom: 0;        
+    left: 0;          
+    right: 0;         
+
+    background-color: #ffffff;
+    padding: 15px 30px;
+    border-top: 2px solid #e0e0e0;
+    box-shadow: 0 -4px 12px rgba(0,0,0, 0.08);
+    z-index: 10;    
+    text-align: right; 
+}
+
+.editable-table tr.is-dirty {
+    background-color: #fff9e6; 
+    border-left: 5px solid #ffa800; 
+}
+
+/* Jaga agar sel di dalamnya tetap terlihat normal */
+.editable-table tr.is-dirty td {
+    background: none;
+}
+
+/* Sembunyikan 'Save Bar' */
+.controls-bar {
+    display: none; /* Sembunyi saat dimuat */
+    transition: all 0.3s ease; /* Animasi muncul */
+}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Data{% endblock %}
+
+{% block content %}
+<div class="main-content upload-page">
+    <div class="upload-header">
+        <h1>Update Google Spreadsheet</h1>
+        <p>Pilih file Excel (.xls, .xlsx) untuk memfilter dan mengupdate data di Google Sheet.</p>
+    </div>
+
+    <!-- === Form Filter BIMA === -->
+    <form action="{{ url_for('filter_data') }}" method="POST" enctype="multipart/form-data" class="upload-card" id="form-bima">
+        <h2>Filter BIMA</h2>
+        
+        <div class="form-group">
+            <label for="kelas-bima">Pilih Sheet:</label>
+            <select name="kelas" id="kelas-bima" required>
+                <option value="06">BIMA</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="file-bima" class="upload-label">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Choose File</span>
+            </label>
+            <input type="file" name="file" id="file-bima" class="upload-input" accept=".xlsx,.xls">
+            <span class="upload-filename">No file chosen</span>
+        </div>
+
+        <p class="upload-error"></p>
+
+        <button type="submit" class="upload-submit-btn">
+            <i class="fa-solid fa-cloud-upload-alt"></i>
+            Update Spreadsheet (Filter)
+        </button>
+    </form>
+
+    <!-- === Form Filter KPRO === -->
+    <form action="{{ url_for('hapus_kolom') }}" method="POST" enctype="multipart/form-data" class="upload-card" id="form-kpro">
+        <h2>Filter KPRO</h2>
+        
+        <div class="form-group">
+            <label for="kelas-kpro">Pilih Sheet:</label>
+            <select name="kelas" id="kelas-kpro" required>
+                <option value="05">KPRO</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="file-kpro" class="upload-label">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Choose File</span>
+            </label>
+            <input type="file" name="file" id="file-kpro" class="upload-input" accept=".xlsx,.xls">
+            <span class="upload-filename">No file chosen</span>
+        </div>
+
+        <p class="upload-error"></p>
+
+        <button type="submit" class="upload-submit-btn">
+            <i class="fa-solid fa-cloud-upload-alt"></i>
+            Update Spreadsheet (Hapus Kolom)
+        </button>
+    </form>
+
+</div>
+{% endblock %}

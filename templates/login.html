@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"> 
+  <title>Login</title> 
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> 
+</head>
+<body class="login-page-body">
+    
+    <!-- Notifikasi akan muncul di sini -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %} 
+            <div class="flash-messages">
+            {% for category, message in messages %} 
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+            </div>
+        {% endif %} 
+    {% endwith %} 
+
+    <form method="POST">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fa-solid fa-microchip logo-icon"></i>
+                <span class="logo-name">Filter<span class="logo-highlight">IN</span></span>
+            </div>
+            <h2>Login</h2>
+            
+            {% if error %}
+            <!-- Pesan error login (bukan flash) -->
+            <div class="login-error">{{ error }}</div>
+            {% endif %}
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Masuk</button>
+            <div class="link">
+                Belum punya akun? Chat admin di 
+                <a href="https://t.me/FilterInBot" target="_blank">Telegram</a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Skrip untuk menghilangkan notifikasi -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const allFlashMessages = document.querySelectorAll('.flash-messages .flash');
+            
+            allFlashMessages.forEach((message, index) => {
+                //3.5 detik (3500ms)
+                const delay = 3500 + (index * 500); 
+    
+                setTimeout(() => {
+                    message.style.opacity = '0';
+                    message.style.transform = 'translateX(100%)';
+                    
+                    setTimeout(() => {
+                        message.remove(); 
+                    }, 400); // Waktu animasi
+                    
+                }, delay);
+            });
+        });
+    </script>
+</body>
+</html>
