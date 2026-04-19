@@ -1,0 +1,10 @@
+flask
+gspread
+google-auth
+pymysql
+pandas
+openpyxl
+xlrd
+lxml
+waitress
+requests

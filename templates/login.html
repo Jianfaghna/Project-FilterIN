@@ -2,12 +2,75 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8"> 
-  <title>Login</title> 
+  <title>Login - FilterIN</title> 
+  
   <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Styling Header Logo */
+    .login-header-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px; 
+        margin-bottom: 30px;
+        /* Pastikan elemen di dalam tidak meluap */
+        flex-wrap: nowrap; 
+    }
+
+    /* Garis Vertikal Pemisah */
+    .vertical-divider {
+        width: 2px;
+        height: 50px; 
+        background-color: #d1d1d1;
+        border-radius: 2px;
+        
+        /* --- PERBAIKAN UTAMA DI SINI --- */
+        display: block;     /* Pastikan dianggap sebagai blok */
+        flex-shrink: 0;     /* KUNCI: Mencegah garis tergencet jadi 0px */
+        /* ------------------------------- */
+    }
+
+    /* Teks Branding FilterIN */
+    .brand-text {
+        font-family: 'Poppins', sans-serif;
+        font-size: 32px; 
+        font-weight: 600;
+        color: #2c3e50;
+        letter-spacing: 0.5px;
+        line-height: 1;
+        white-space: nowrap; /* Mencegah teks turun baris */
+    }
+    
+    .brand-highlight {
+        color: #3498db;
+        font-weight: 700;
+    }
+
+    /* Style Khusus Ikon Input */
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%; 
+        transform: translateY(-50%); 
+        color: #aaa;
+        font-size: 18px; 
+        pointer-events: none; 
+    }
+
+    /* Agar logo responsif dan tidak terlalu lebar */
+    .logo-img {
+        height: 70px; 
+        width: auto; 
+        max-width: 120px; /* Batasi lebar maksimal agar tidak menabrak teks */
+        object-fit: contain;
+    }
+  </style>
 </head>
+
 <body class="login-page-body">
     
-    <!-- Notifikasi akan muncul di sini -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %} 
             <div class="flash-messages">
@@ -18,46 +81,59 @@
         {% endif %} 
     {% endwith %} 
 
-    <form method="POST">
-        <div class="login-box">
-            <div class="login-logo">
-                <i class="fa-solid fa-microchip logo-icon"></i>
-                <span class="logo-name">Filter<span class="logo-highlight">IN</span></span>
-            </div>
-            <h2>Login</h2>
+    <div class="login-box">
+        
+        <div class="login-header-container">
+            <img src="{{ url_for('static', filename='img/logo_telkom.png') }}" 
+                 alt="Telkom Indonesia" 
+                 class="logo-img">
             
-            {% if error %}
-            <!-- Pesan error login (bukan flash) -->
-            <div class="login-error">{{ error }}</div>
-            {% endif %}
-
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <button type="submit">Masuk</button>
-            <div class="link">
-                Belum punya akun? Chat admin di 
-                <a href="https://t.me/FilterInBot" target="_blank">Telegram</a>
+            <div class="vertical-divider"></div>
+            
+            <div class="brand-text">
+                Filter<span class="brand-highlight">IN</span>
             </div>
         </div>
-    </form>
 
-    <!-- Skrip untuk menghilangkan notifikasi -->
+        <h2 style="font-weight: 500; color: #777; font-size: 18px; margin-bottom: 30px;">Silakan Login</h2>
+        
+        {% if error %}
+            <div class="login-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div style="position: relative; margin-bottom: 20px;">
+                <i class="fas fa-user input-icon"></i> 
+                <input type="text" name="username" placeholder="Username" required style="padding-left: 45px; height: 50px;">
+            </div>
+
+            <div style="position: relative; margin-bottom: 25px;">
+                <i class="fas fa-lock input-icon"></i> 
+                <input type="password" name="password" placeholder="Password" required style="padding-left: 45px; height: 50px;">
+            </div>
+
+            <button type="submit" style="height: 50px; font-size: 16px;">
+                Masuk <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+        </form>
+
+        <div class="link">
+            Butuh bantuan akses? <br>
+            Chat admin di <a href="https://t.me/FilterInBot" target="_blank">Telegram</a>
+        </div>
+
+    </div> 
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const allFlashMessages = document.querySelectorAll('.flash-messages .flash');
             
             allFlashMessages.forEach((message, index) => {
-                //3.5 detik (3500ms)
                 const delay = 3500 + (index * 500); 
-    
                 setTimeout(() => {
                     message.style.opacity = '0';
                     message.style.transform = 'translateX(100%)';
-                    
-                    setTimeout(() => {
-                        message.remove(); 
-                    }, 400); // Waktu animasi
-                    
+                    setTimeout(() => { message.remove(); }, 400); 
                 }, delay);
             });
         });

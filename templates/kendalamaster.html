@@ -2,12 +2,42 @@
 {% block title %}Batch Edit Kendala Master{% endblock %}
 
 {% block content %}
+<style>
+    /* --- TAMBAHAN CSS UNTUK WARNA DROPDOWN UIC --- */
+    .uic-select {
+        width: 100%; 
+        padding: 4px; 
+        border: 1px solid #ccc; 
+        border-radius: 4px; 
+        text-align: center; 
+        font-weight: bold;
+        color: #333; /* Default text color */
+    }
+    
+    /* Warna Background saat dipilih */
+    .uic-ta {
+        background-color: #28a745 !important; /* Hijau */
+        color: white !important;
+    }
+    .uic-tsel {
+        background-color: #fd7e14 !important; /* Oranye */
+        color: white !important;
+    }
+    .uic-tif {
+        background-color: #dc3545 !important; /* MERAH */
+        color: white !important;
+    }
+    
+    /* Agar opsi di dalam dropdown juga berwarna saat dibuka */
+    option.uic-ta { background-color: #28a745; color: white; }
+    option.uic-tsel { background-color: #fd7e14; color: white; }
+    option.uic-tif { background-color: #dc3545; color: white; }
+</style>
+
 <div class="main-content">
     <h1>DB KENDALA (MASTER)</h1>
 
     <div class="automation-container">
-        
-        <!-- Sinkronisasi BIMA -->
         <div class="upload-card">
             <h2>Sinkronisasi BIMA</h2>
             <p style="margin-bottom: 15px; font-size: 14px; color: #555;">Tarik data baru dari sheet IMPORT BIMA (FRESH) dan perbarui/tambahkan ke sheet ini.</p>
@@ -17,7 +47,6 @@
             <div id="syncStatus" class="automation-status"></div>
         </div>
 
-        <!-- Otomatisasi UNSC -->
         <div class="upload-card">
             <h2>Otomatisasi UNSC</h2>
             <p style="margin-bottom: 15px; font-size: 14px; color: #555;">Pindahkan data "VERIVIKASI UNSC" yang "BELUM ADA" ke sheet DB UNSC (END STATE).</p>
@@ -26,7 +55,71 @@
             </button>
             <div id="moveUnscStatus" class="automation-status"></div>
         </div>
+    </div>
 
+    <div class="filter-card" style="background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #ddd;">
+        <h3 style="font-size: 16px; margin-top: 0; margin-bottom: 15px; color: #2c3e50;"><i class="fas fa-filter"></i> Filter Data</h3>
+        <form method="GET" action="{{ url_for('kendala_master') }}" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+            
+            <div style="flex: 1; min-width: 100px;">
+                <label style="font-weight: 600; font-size: 13px; color: #555; margin-bottom: 5px; display:block;">Pilih STO:</label>
+                <select name="sto" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">-- Semua --</option>
+                    <option value="MGE" {% if pagination.sto == 'MGE' %}selected{% endif %}>MGE (Magelang)</option>
+                    <option value="KBM" {% if pagination.sto == 'KBM' %}selected{% endif %}>KBM (Kebumen)</option>
+                    <option value="PWJ" {% if pagination.sto == 'PWJ' %}selected{% endif %}>PWJ (Purworejo)</option>
+                    <option value="MTY" {% if pagination.sto == 'MTY' %}selected{% endif %}>MTY (Muntilan)</option>
+                    <option value="TEM" {% if pagination.sto == 'TEM' %}selected{% endif %}>TEM (Temanggung)</option>
+                    <option value="WOS" {% if pagination.sto == 'WOS' %}selected{% endif %}>WOS (Wonosobo)</option>
+                </select>
+            </div>
+
+            <div style="flex: 1; min-width: 130px;">
+                <label style="font-weight: 600; font-size: 13px; color: #555; margin-bottom: 5px; display:block;">Status Resume:</label>
+                <select name="status" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">-- Semua --</option>
+                    <option value="WORKFAIL" {% if pagination.status == 'WORKFAIL' %}selected{% endif %}>WORKFAIL</option>
+                    <option value="FALLOUT" {% if pagination.status == 'FALLOUT' %}selected{% endif %}>FALLOUT</option>
+                    <option value="INVALID SURVEY" {% if pagination.status == 'INVALID SURVEY' %}selected{% endif %}>INVALID SURVEY</option>
+                </select>
+            </div>
+
+            <div style="flex: 1; min-width: 150px;">
+                <label style="font-weight: 600; font-size: 13px; color: #555; margin-bottom: 5px; display:block;">Feedback ASO:</label>
+                <select name="feedback" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">-- Semua --</option>
+                    {% for option in feedback_options %}
+                        <option value="{{ option }}" {% if pagination.feedback == option %}selected{% endif %}>
+                            {{ option }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="flex: 2; min-width: 200px;">
+                <label style="font-weight: 600; font-size: 13px; color: #555; margin-bottom: 5px; display:block;">Cari (WONUM / Order ID):</label>
+                <div style="position: relative;">
+                    <input type="text" name="search" value="{{ pagination.search }}" placeholder="Ketik nomor order..." style="width: 100%; padding: 8px 8px 8px 35px; border: 1px solid #ccc; border-radius: 4px;">
+                    <i class="fas fa-search" style="position: absolute; left: 10px; top: 10px; color: #999;"></i>
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" class="btn-primary" style="padding: 9px 20px; border-radius: 4px; border: none; cursor: pointer; font-weight: 600; background-color: #2c3e50; color: white; height: 36px;">
+                    Terapkan
+                </button>
+                <a href="{{ url_for('kendala_master') }}" style="margin-left: 10px; color: #d9534f; text-decoration: none; font-size: 14px; font-weight: 500;">Reset Filter</a>
+            </div>
+        </form>
+    </div>
+
+    <div style="background: #fff; padding: 10px 20px; border-radius: 8px; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #ddd;">
+        <label style="font-weight: 600; font-size: 13px; color: #555;">
+            <i class="fas fa-search-plus"></i> Ukuran Tabel:
+        </label>
+        <input type="range" id="tableZoomSlider" min="0.6" max="1.2" step="0.1" value="1" style="cursor: pointer; width: 150px;">
+        <span id="zoomValue" style="font-size: 12px; color: #777; font-weight: 500;">100%</span>
+        <button onclick="resetZoom()" style="background: #f1f1f1; border: 1px solid #ccc; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">Reset</button>
     </div>
 
     <form action="{{ url_for('update_kendala') }}" method="POST">
@@ -39,21 +132,42 @@
                     <table class="editable-table">
                         <thead>
                             <tr>
+                                <th style="width: 50px; text-align: center; background-color: #2c3e50; color: white;">No</th>
+                                
                                 {% for h in header %}
-                                    <th>{{ h }}</th>
+                                    {# --- LOGIKA WARNA HEADER --- #}
+                                    {% set header_class = '' %}
+                                    {% if h in ['NOTES GDOC LAPORAN TATI', 'UPDATE TATI', 'TANGGAL IZIN OK (TA)', 'IS ORDER HI?', 'DONE TATI', 'STATUS ORDER BY TL', 'NOTES TL'] %}
+                                        {% set header_class = 'header-yellow' %}
+                                    {% elif h in ['FEEDBACK ASO', 'TGL FEEDBACK', 'NOTES ASO'] %}
+                                        {% set header_class = 'header-cream' %}
+                                    {% elif h in ['FEEDBACK TSEL', 'TIME', 'NOTES TSEL'] %}
+                                        {% set header_class = 'header-orange' %}
+                                    {% elif h in ['KET TAMBAHAN', 'TYPE ORDER', 'CEK DB UNSC', 'STATUS', 'KATEGORI', 'STATUS_UIM', 'PERIODE'] %}
+                                        {% set header_class = 'header-grey' %}
+                                    {% endif %}
+
+                                    <th class="{{ header_class }}">{{ h }}</th>
                                 {% endfor %}
                             </tr>
                         </thead>
                         <tbody>
                             {% for row in data %}
                             <tr>
-                                {% set row_number = loop.index + pagination.start_index + 3 %}
+                                {% set row_number = loop.index + pagination.start_index + 2 %}
+                                
+                                <td style="text-align: center; font-weight: bold;">
+                                    {{ loop.index + pagination.start_index }}
+                                </td>
 
                                 {% for i in range(header|length) %}
                                     {% set current_header = header[i] %}
                                     <td title="{{ row[i] }}">
+                                        
                                         {% if current_header == 'FEEDBACK ASO' %}
-                                            <select name="FEEDBACK ASO[{{ row_number }}]">
+                                            <select name="FEEDBACK ASO[{{ row_number }}]" 
+                                                    class="feedback-select" 
+                                                    onchange="handleFeedbackChange(this)">
                                                 {% for option in feedback_options %}
                                                     <option value="{{ option }}" {% if option == row[i] %}selected{% endif %}>{{ option }}</option>
                                                 {% endfor %}
@@ -67,8 +181,51 @@
                                             </select>
 
                                         {% elif current_header == 'NOTES ASO' %}
-                                            <input type="text" name="NOTES ASO[{{ row_number }}]" value="{{ row[i] }}">
+                                            <input type="text" 
+                                                   name="NOTES ASO[{{ row_number }}]" 
+                                                   value="{{ row[i] }}"
+                                                   class="text-input-table"
+                                                   placeholder="Tulis catatan..."
+                                                   title="{{ row[i] }}"
+                                                   oninput="handleInputChange(this); this.title = this.value;">
                                         
+                                        {% elif current_header == 'TGL FEEDBACK' %}
+                                            <input type="text" 
+                                                   name="TGL FEEDBACK[{{ row_number }}]" 
+                                                   value="{{ row[i] }}" 
+                                                   readonly
+                                                   class="date-input"
+                                                   style="background: transparent; border: none; width: 100%; text-align: center; color: #555; font-size: 12px; font-weight: 500;">
+                                        
+                                        {# --- [UPDATE] KUNCI HANYA LAMA WO & UMUR KENDALA --- #}
+                                        {% elif current_header == 'LAMA WO' or current_header == 'UMUR KENDALA' %}
+                                            <input type="text" 
+                                                   name="{{ current_header }}[{{ row_number }}]" 
+                                                   value="{{ row[i] }}" 
+                                                   readonly
+                                                   style="background-color: #e9ecef; color: #495057; border: 1px solid #ced4da; text-align: center; font-weight: bold; cursor: not-allowed; width: 100%; padding: 4px;"
+                                                   title="Dihitung Otomatis">
+
+                                        {# --- [BARU] CURRENT_UIC JADI DROPDOWN BERWARNA --- #}
+                                        {% elif current_header == 'CURRENT_UIC' %}
+                                            <select name="{{ current_header }}[{{ row_number }}]" 
+                                                    class="uic-select"
+                                                    onchange="handleInputChange(this); updateUicColor(this);">
+                                                <option value="" style="background-color: white; color: #333;">-- Pilih --</option>
+                                                <option value="TIF" class="uic-tif" {% if row[i] == 'TIF' %}selected{% endif %}>TIF</option>
+                                                <option value="TSEL" class="uic-tsel" {% if row[i] == 'TSEL' %}selected{% endif %}>TSEL</option>
+                                                <option value="TA" class="uic-ta" {% if row[i] == 'TA' %}selected{% endif %}>TA</option>
+                                            </select>
+
+                                        {# --- [UPDATE] IS_ACTIVE_KENDALA JADI DROPDOWN WARNA-WARNI --- #}
+                                        {% elif current_header == 'IS_ACTIVE_KENDALA' %}
+                                            <select name="{{ current_header }}[{{ row_number }}]" 
+                                                    style="width: 100%; padding: 4px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-weight: bold; {% if row[i] == 'INACTIVE' %}color: red;{% elif row[i] == 'ACTIVE' %}color: green;{% endif %}"
+                                                    onchange="handleInputChange(this); this.style.color = (this.value === 'ACTIVE' ? 'green' : (this.value === 'INACTIVE' ? 'red' : 'black'));">
+                                                <option value="ACTIVE" {% if row[i] == 'ACTIVE' %}selected{% endif %}>ACTIVE</option>
+                                                <option value="INACTIVE" {% if row[i] == 'INACTIVE' %}selected{% endif %}>INACTIVE</option>
+                                            </select>
+
                                         {% else %}
                                             {{ row[i] }}
                                         {% endif %}
@@ -80,13 +237,16 @@
                     </table>
                 </div>
             {% else %}
-                <p>Tidak ada data untuk ditampilkan.</p>
+                <div style="text-align: center; padding: 40px; background: #fff; border-radius: 8px;">
+                    <p style="font-size: 18px; color: #777;">Tidak ada data ditemukan sesuai filter Anda.</p>
+                    <a href="{{ url_for('kendala_master') }}" class="btn-primary" style="text-decoration: none; padding: 8px 16px; font-size: 14px;">Reset Filter</a>
+                </div>
             {% endif %}
         </div>
         
-        <div class="controls-bar" style="margin-top: 20px; text-align: right;">
-             <button type="submit" class="save-btn" style="font-size: 16px; padding: 10px 20px;">
-                 <i class="fas fa-save"></i> Simpan 
+        <div class="controls-bar">
+             <button type="submit" class="save-btn">
+                 <i class="fas fa-save"></i> Simpan Perubahan
             </button>
         </div>
     </form> 
@@ -98,35 +258,34 @@
         </div>
 
         <div class="pagination-controls">
-            {# --- Tombol Previous --- #}
+            {# Helper Params (Updated with Feedback) #}
+            {% set filter_params = 'sto=' ~ pagination.sto ~ '&status=' ~ pagination.status ~ '&feedback=' ~ pagination.feedback ~ '&search=' ~ pagination.search %}
+
+            {# Tombol Previous #}
             {% if pagination.current_page > 1 %}
-                <a href="{{ url_for('kendala_master', p=pagination.current_page - 1) }}">« Previous</a>
+                <a href="{{ url_for('kendala_master', p=pagination.current_page - 1) }}&{{ filter_params }}">« Previous</a>
             {% else %}
                 <span class="disabled">« Previous</span>
             {% endif %}
 
-            {# --- Logika untuk Nomor Halaman --- #}
+            {# Logika Nomor Halaman #}
             {% set ns = namespace(ellipsis_printed=false) %}
-            {% set page_window = 2 %} {# Jarak halaman yang ditampilkan di sekitar halaman aktif #}
+            {% set page_window = 2 %}
 
             {% for page_num in range(1, pagination.total_pages + 1) %}
-
-                {# Kondisi kapan nomor halaman ditampilkan #}
                 {% if page_num == 1 or
                         page_num == pagination.total_pages or
                         (page_num >= pagination.current_page - page_window and
                          page_num <= pagination.current_page + page_window) %}
                     
-                    {% set ns.ellipsis_printed = false %} {# Set ulang flag elipsis #}
+                    {% set ns.ellipsis_printed = false %}
                     
-                    {# Beri kelas 'active' jika ini adalah halaman saat ini #}
                     {% if page_num == pagination.current_page %}
                         <span class="active">{{ page_num }}</span>
                     {% else %}
-                        <a href="{{ url_for('kendala_master', p=page_num) }}">{{ page_num }}</a>
+                        <a href="{{ url_for('kendala_master', p=page_num) }}&{{ filter_params }}">{{ page_num }}</a>
                     {% endif %}
 
-                {# Kondisi kapan elipsis (...) ditampilkan #}
                 {% else %}
                     {% if not ns.ellipsis_printed %}
                         <span class="ellipsis">...</span>
@@ -135,14 +294,219 @@
                 {% endif %}
             {% endfor %}
             
-            {# --- Tombol Next --- #}
+            {# Tombol Next #}
             {% if pagination.current_page < pagination.total_pages %}
-                <a href="{{ url_for('kendala_master', p=pagination.current_page + 1) }}">Next »</a>
+                <a href="{{ url_for('kendala_master', p=pagination.current_page + 1) }}&{{ filter_params }}">Next »</a>
             {% else %}
                 <span class="disabled">Next »</span>
             {% endif %}
-        </div>
+
+            <div style="display: inline-flex; align-items: center; gap: 5px; margin-left: 15px; border-left: 1px solid #ccc; padding-left: 15px;">
+                <span style="font-size: 13px; color: #555;">Ke Hal:</span>
+                <input type="number" id="jumpPageInput" min="1" max="{{ pagination.total_pages }}" 
+                       style="width: 50px; padding: 4px; border: 1px solid #ccc; border-radius: 4px; text-align: center;"
+                       onkeypress="if(event.key === 'Enter') jumpToPage()">
+                <button onclick="jumpToPage()" style="padding: 4px 10px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Go</button>
+            </div>
+            
+            <script>
+                function jumpToPage() {
+                    var page = document.getElementById('jumpPageInput').value;
+                    if (page) {
+                        var url = new URL(window.location.href);
+                        url.searchParams.set('p', page);
+                        window.location.href = url.toString();
+                    }
+                }
+            </script>
+            </div>
     </div>
     {% endif %}
 </div>
+
+<script>
+    // === 1. HELPER FUNGSI WAKTU ===
+    function getCurrentDateTime() {
+        const now = new Date();
+        const d = String(now.getDate()).padStart(2, '0');
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const y = now.getFullYear();
+        const H = String(now.getHours()).padStart(2, '0');
+        const M = String(now.getMinutes()).padStart(2, '0');
+        const S = String(now.getSeconds()).padStart(2, '0');
+        return `${d}/${m}/${y} ${H}:${M}:${S}`;
+    }
+
+    // === 2. HANDLER INPUT & TOMBOL SIMPAN ===
+    function handleInputChange(inputElement) {
+        const row = inputElement.closest('tr');
+        row.classList.add('is-dirty'); // Tandai baris berubah
+        
+        // Tampilkan tombol simpan
+        const saveBar = document.querySelector('.controls-bar');
+        if (saveBar) saveBar.style.display = 'block';
+    }
+
+    function handleFeedbackChange(selectElement) {
+        applyColor(selectElement); // Update warna
+        const row = selectElement.closest('tr');
+        
+        // Auto Date
+        const dateInput = row.querySelector('input[name^="TGL FEEDBACK"]');
+        if (dateInput) {
+            dateInput.value = getCurrentDateTime();
+        }
+        
+        handleInputChange(selectElement); // Trigger tombol simpan
+    }
+
+    // === 3. LOGIKA WARNA STATUS (FEEDBACK ASO) ===
+    function applyColor(selectElement) {
+        if (!selectElement) return;
+        const value = selectElement.value.toUpperCase(); 
+        selectElement.classList.remove('status-red', 'status-green', 'status-blue', 'status-yellow', 'status-purple', 'status-cyan');
+
+        if (value.includes('CLEANSING') || value.includes('REQ') || value.includes('CANCEL')) {
+            selectElement.classList.add('status-red');
+        } else if (value.includes('ANTRI') || value.includes('DONE') || value.includes('RE-ORDER')) {
+            selectElement.classList.add('status-yellow');
+        } else if (value.includes('COMPLETED')) {
+            selectElement.classList.add('status-green');
+        } else if (value.includes('MANJA') && !value.includes('REQ')) { 
+            selectElement.classList.add('status-purple');
+        } else if (value.includes('KONFIRMASI')) {
+            selectElement.classList.add('status-cyan');
+        } else if (value.includes('UNSC') || value.includes('AB75')) {
+            selectElement.classList.add('status-blue');
+        }
+    }
+
+    // === [BARU] LOGIKA WARNA UIC (CURRENT_UIC) ===
+    function updateUicColor(selectElement) {
+        if (!selectElement) return;
+        
+        // Reset Kelas Warna
+        selectElement.classList.remove('uic-ta', 'uic-tsel', 'uic-tif');
+        
+        const value = selectElement.value.toUpperCase();
+        
+        if (value === 'TA') {
+            selectElement.classList.add('uic-ta');
+        } else if (value === 'TSEL') {
+            selectElement.classList.add('uic-tsel');
+        } else if (value === 'TIF') {
+            selectElement.classList.add('uic-tif');
+        }
+    }
+
+    // === 4. LOGIKA ZOOM TABEL ===
+    const zoomSlider = document.getElementById('tableZoomSlider');
+    const zoomDisplay = document.getElementById('zoomValue');
+    
+    function updateTableScale(value) {
+        document.documentElement.style.setProperty('--table-scale', value);
+        if (zoomDisplay) zoomDisplay.textContent = Math.round(value * 100) + '%';
+        localStorage.setItem('tableScale', value);
+    }
+
+    if (zoomSlider) {
+        const savedScale = localStorage.getItem('tableScale');
+        if (savedScale) {
+            zoomSlider.value = savedScale;
+            updateTableScale(savedScale);
+        }
+        zoomSlider.addEventListener('input', function() {
+            updateTableScale(this.value);
+        });
+    }
+
+    window.resetZoom = function() {
+        if (zoomSlider) {
+            zoomSlider.value = 1;
+            updateTableScale(1);
+        }
+    };
+
+    // === 5. AUTO-UPDATE (REAL-TIME POLLING) ===
+    let isEditing = false;
+
+    const tableContainer = document.querySelector('.table-container');
+    if (tableContainer) {
+        tableContainer.addEventListener('focusin', () => { isEditing = true; });
+        tableContainer.addEventListener('focusout', () => { isEditing = false; });
+        tableContainer.addEventListener('click', (e) => {
+            if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') isEditing = true;
+        });
+    }
+
+    function fetchUpdates() {
+        if (isEditing || document.querySelector('.is-dirty')) return;
+
+        const params = new URLSearchParams(window.location.search);
+        
+        fetch(`/api/kendala_data?${params.toString()}`)
+            .then(response => response.json())
+            .then(result => {
+                if (result.data) {
+                    updateTableRows(result.data, result.start_index);
+                }
+            })
+            .catch(err => console.error("Gagal auto-update:", err));
+    }
+
+    function updateTableRows(newData, startIndex) {
+        const tbody = document.querySelector('.editable-table tbody');
+        const rows = tbody.querySelectorAll('tr');
+
+        newData.forEach((rowData, index) => {
+            if (rows[index]) {
+                const cells = rows[index].querySelectorAll('td');
+                rowData.forEach((cellData, colIndex) => {
+                    const cell = cells[colIndex + 1]; 
+                    if(!cell) return;
+
+                    const input = cell.querySelector('input');
+                    const select = cell.querySelector('select');
+
+                    if (input) {
+                        if (input.value !== cellData) input.value = cellData;
+                    } else if (select) {
+                        // Cek apakah dropdown UIC atau Feedback
+                        if (select.value !== cellData) {
+                            select.value = cellData;
+                            
+                            // Update warna otomatis
+                            if (select.classList.contains('feedback-select')) {
+                                applyColor(select);
+                            } else if (select.classList.contains('uic-select')) {
+                                updateUicColor(select);
+                            }
+                        }
+                    } else {
+                        if (cell.innerText !== cellData) cell.innerText = cellData;
+                    }
+                });
+            }
+        });
+    }
+
+    // Jalankan saat Load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Init Warna Feedback ASO
+        const allSelects = document.querySelectorAll('.feedback-select');
+        allSelects.forEach(function(select) {
+            applyColor(select); 
+        });
+
+        // Init Warna CURRENT_UIC
+        const allUicSelects = document.querySelectorAll('.uic-select');
+        allUicSelects.forEach(function(select) {
+            updateUicColor(select); 
+        });
+
+        // Mulai Polling Data (Setiap 10 detik)
+        setInterval(fetchUpdates, 10000);
+    });
+</script>
+
 {% endblock %}

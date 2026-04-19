@@ -77,14 +77,8 @@ body {
   color: #dc3545;
 }
 @keyframes slideInFromRight {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }
 .flash {
   animation: slideInFromRight 0.5s ease-out forwards;
@@ -184,123 +178,148 @@ body {
 }
 
 
-/* === SIDEBAR & LAYOUT === */
+/* === SIDEBAR & LAYOUT (DIPERBARUI) === */
 .sidebar {
     position: fixed;
     height: 100%;
     width: 260px;
     background-color: #2c3e50;
-    padding: 15px;
+    padding-top: 15px; /* Hapus padding kiri-kanan agar hover full width */
     z-index: 100;
     transition: width 0.3s ease;
     display: flex;
     flex-direction: column;
 }
+
+/* Logo Area */
 .sidebar .logo {
     display: flex;
     align-items: center;
+    padding: 0 20px 20px 20px; /* Padding khusus logo */
     color: #fff;
     font-size: 22px;
     font-weight: 600;
     text-decoration: none;
-    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 10px;
+    position: relative;
 }
-.sidebar .logo .logo-name {
-    margin-left: 10px; /* Jarak antara ikon dan teks */
-}
+
+/* Menu Container */
 .menu-content {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow-y: auto; 
 }
+
 .menu-items {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
+
+/* --- ITEM MENU UTAMA --- */
+.item {
+    position: relative;
+    width: 100%;
+}
+
+/* Gaya Link Utama & Submenu Header */
 .item a, .submenu-item {
     display: flex;
     align-items: center;
-    padding: 12px 15px;
-    border-radius: 8px;
-    color: #fff;
+    padding: 14px 20px; /* Padding lebih lega */
+    color: #ecf0f1;
     text-decoration: none;
-    margin-bottom: 8px;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 4px solid transparent; /* Border kiri transparan untuk efek hover */
 }
+
+/* Hover Effect Menu Utama */
 .item a:hover, .submenu-item:hover {
     background-color: #34495e;
-}
-.item i {
-    font-size: 18px;
-    min-width: 40px;
-    text-align: center;
-}
-.submenu-item {
-    justify-content: space-between;
-}
-.submenu {
-    list-style: none;
-    padding-left: 55px;
-    max-height: 0; 
-    overflow: hidden;
-    transition: max-height 0.3s ease-in-out;
-}
-.item.show .submenu {
-    max-height: 500px;
-}
-.submenu a {
-    color: #bdc3c7;
-    padding: 10px 0;
-    display: block;
-}
-.submenu a:hover {
+    border-left: 4px solid #3498db; /* Garis biru saat hover */
     color: #fff;
-    background: none;
 }
+
+/* Pengaturan Ikon Menu Utama */
+.item a i, .submenu-item i:first-child {
+    font-size: 18px;
+    width: 30px; /* Lebar tetap agar teks sejajar */
+    text-align: center;
+    margin-right: 10px;
+    flex-shrink: 0; /* Mencegah ikon gepeng */
+}
+
+/* Teks Submenu Parent */
+.submenu-item span {
+    flex-grow: 1; /* Mengisi ruang tengah */
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap; /* Mencegah teks turun baris */
+}
+
+/* Ikon Panah (Chevron) */
+.submenu-item .fa-chevron-right {
+    font-size: 12px;
+    width: auto;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+/* Putar panah saat menu terbuka */
 .item.show .submenu-item .fa-chevron-right {
     transform: rotate(90deg);
 }
-.submenu-item .fa-chevron-right {
-    transition: transform 0.2s ease;
+
+/* --- GAYA SUBMENU (ANAK MENU) --- */
+.submenu {
+    list-style: none;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    background-color: #243342; /* Latar lebih gelap untuk kontras */
+    transition: max-height 0.4s ease-in-out;
 }
-.user-info {
-    padding: 15px;
+
+/* Saat menu terbuka */
+.item.show .submenu {
+    max-height: 500px; /* Cukup tinggi untuk menampung isi */
+}
+
+/* Link di dalam Submenu */
+.submenu a {
+    padding: 12px 20px 12px 55px; /* Indentasi dalam (55px) supaya menjorok */
+    font-size: 13px; /* Ukuran font lebih kecil sedikit */
     color: #bdc3c7;
-    font-size: 14px;
-    text-align: center;
-    border-top: 1px solid #34495e;
-    margin-top: 15px;
+    border-left: none; /* Hapus border hover untuk anak menu */
 }
-.main-container {
-    position: relative;
-    margin-left: 260px;
-    /* PERBAIKAN: Hapus padding agar header menempel */
-    background-color: #f8f8f8;
-    transition: margin-left 0.3s ease;
-    /* Tambahkan tinggi agar wrapper bisa 100% */
-    height: 100vh;
-    overflow-y: auto; /* Scroll di main container */
-}
-.content-wrapper {
-    width: 100%;
-    padding: 20px; /* Pindahkan padding ke wrapper */
-}
-.item a.active, .submenu a.active {
-    background-color: #34495e; 
-    font-weight: 500;
+
+.submenu a:hover {
+    background-color: #1abc9c; /* Warna hijau tosca saat hover anak menu */
     color: #fff;
+    padding-left: 60px; /* Efek geser sedikit saat hover */
 }
 
-
-/* === SIDEBAR TOGGLE & COLLAPSE === */
-.logo {
-    position: relative; /* Penting */
-    display: flex;
-    align-items: center;
-    padding: 5px 0;
+.submenu a i {
+    font-size: 13px; /* Ikon submenu lebih kecil */
+    width: 25px; 
+    margin-right: 8px;
 }
+
+/* --- ACTIVE STATE (Jika Halaman Aktif) --- */
+.item a.active, .submenu a.active {
+    background-color: #34495e;
+    color: #3498db; /* Warna teks biru */
+    font-weight: 600;
+}
+
+/* === SIDEBAR TOGGLE & COLLAPSE LOGIC === */
 .sidebar-toggle-btn {
     position: absolute;
     right: 12px;
@@ -321,25 +340,67 @@ body {
 .sidebar-toggle-btn:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
+
 .sidebar.collapsed {
     width: 80px;
 }
+/* === 1. PERBAIKAN LOGIKA CONTAINER UTAMA === */
+.main-container {
+    margin-left: 260px; /* Lebar default sidebar */
+    width: calc(100% - 260px); /* KUNCI: Lebar sisa layar */
+    transition: margin-left 0.3s ease, width 0.3s ease;
+    overflow-x: hidden; /* Cegah scroll horizontal di level container */
+}
+
 .main-container.collapsed {
-    margin-left: 80px;
+    margin-left: 80px; /* Lebar sidebar collapsed */
+    width: calc(100% - 80px); /* KUNCI: Lebar sisa layar saat collapsed */
 }
-.sidebar.collapsed .logo-name {
-    display: none;
+
+/* === 2. PERBAIKAN WRAPPER KONTEN === */
+.content-wrapper {
+    width: 100%; /* Selalu penuhi container induk */
+    padding: 20px;
+    box-sizing: border-box; /* Pastikan padding tidak menambah lebar */
+    overflow: hidden; /* Cegah anak elemen bocor */
 }
+
+/* === 3. PERBAIKAN TABEL AGAR RESPONSIF === */
+.table-container {
+    width: 100%;
+    overflow-x: auto; /* Scroll hanya muncul di tabel ini */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table-wrapper {
+    display: block;
+    width: 100%; /* Penuhi container */
+    max-width: 100%; /* Jangan pernah melebihi container */
+    overflow-x: auto; /* Scroll horizontal JIKA PERLU */
+    border: 1px solid #ddd;
+}
+
+/* Pastikan tabel tidak memaksa lebar */
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap; /* Mencegah teks turun baris (opsional) */
+}
+/* Sembunyikan Elemen saat Collapsed */
+.sidebar.collapsed .logo-name { display: none; }
+.sidebar.collapsed .item span { display: none; }
+.sidebar.collapsed .submenu-item span { display: none; }
+.sidebar.collapsed .submenu-item .fa-chevron-right { display: none; }
+
+/* Penyesuaian Logo saat Collapsed */
 .sidebar.collapsed .logo {
     padding: 18px 10px;
     height: 60px;
-    justify-content: space-between;
+    justify-content: center;
 }
-/* Sembunyikan ikon logo asli saat diciutkan */
-.sidebar.collapsed .logo-icon {
-    display: none;
-}
-/* Tampilkan tombol toggle di tempat ikon logo */
+.sidebar.collapsed .logo-icon { display: none; } /* Sembunyikan logo asli */
 .sidebar.collapsed .sidebar-toggle-btn {
     position: static; 
     transform: translateY(0) rotate(180deg); 
@@ -348,49 +409,22 @@ body {
     height: 27px;
     font-size: 20px;
 }
-.sidebar.collapsed .item span {
-    display: none;
-}
-.sidebar.collapsed .item a {
-    justify-content: center; 
-}
-.sidebar.collapsed .item a i {
-    min-width: unset;
-    font-size: 20px;
-    padding: 0;
-}
+
+/* Penyesuaian Menu Item saat Collapsed */
+.sidebar.collapsed .item a, 
 .sidebar.collapsed .submenu-item {
     justify-content: center;
+    padding: 14px 0; /* Hapus padding samping */
 }
-.sidebar.collapsed .submenu-item span i {
-    min-width: unset;
-    font-size: 20px;
-    padding: 0;
-    margin-right: 0;
-}
-.sidebar.collapsed .submenu-item .fa-chevron-right {
-    display: none;
+
+.sidebar.collapsed .item a i,
+.sidebar.collapsed .submenu-item i:first-child {
+    margin-right: 0; /* Hapus margin kanan ikon */
+    font-size: 20px; /* Sedikit perbesar ikon saat mode ikon-saja */
 }
 
 
 /* === SIDEBAR SCROLL LOGIC === */
-nav.sidebar {
-    display: flex;
-    flex-direction: column;
-    height: 100vh; 
-    position: fixed;
-    top: 0;
-    left: 0;
-}
-.logo {
-    flex-shrink: 0;
-}
-.menu-content {
-    flex-grow: 1;         /* Mengisi sisa ruang di sidebar */
-    display: flex;        
-    flex-direction: column; 
-    min-height: 0;     
-}
 .menu-content .menu-items:first-child {
     flex-grow: 1;
     overflow-y: auto;   
@@ -850,3 +884,174 @@ body.login-page-body {
     font-size: 14px;
     min-height: 1.2em; /* Beri ruang agar layout tidak "loncat" */
 }
+
+/* === HEADER COLOR CODING (SHEET UNSC) === */
+
+/* 1. KUNING (Data Pelanggan/Order) */
+.header-yellow {
+    background-color: #f1c40f !important;
+    color: #000 !important;
+    border-bottom: 2px solid #d4ac0d !important;
+}
+
+/* 2. HIJAU (Input ASO/FBB) */
+.header-green {
+    background-color: #2ecc71 !important; /* Hijau cerah */
+    color: #fff !important;
+    border-bottom: 2px solid #27ae60 !important;
+}
+
+/* 3. MERAH (Validasi TSEL) */
+.header-red {
+    background-color: #e74c3c !important;
+    color: #fff !important;
+    border-bottom: 2px solid #c0392b !important;
+}
+
+/* 4. BIRU (Info Import) */
+.header-blue {
+    background-color: #3498db !important;
+    color: #fff !important;
+    border-bottom: 2px solid #2980b9 !important;
+}
+
+/* 5. CYAN/TOSCA (Info Desain) */
+.header-cyan {
+    background-color: #1abc9c !important;
+    color: #fff !important;
+    border-bottom: 2px solid #16a085 !important;
+}
+
+/* 6. BIRU TUA (Data AODM) */
+.header-darkblue {
+    background-color: #2c3e50 !important;
+    color: #fff !important;
+    border-bottom: 2px solid #1a252f !important;
+}
+
+/* Pastikan Sticky Header tetap jalan dengan warna ini */
+.editable-table th.header-yellow,
+.editable-table th.header-green,
+.editable-table th.header-red,
+.editable-table th.header-blue,
+.editable-table th.header-cyan,
+.editable-table th.header-darkblue {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+/* === BADGE "NEW" UNTUK DATA BARU === */
+.new-badge {
+    display: inline-block;
+    background-color: #ff4757; /* Merah cerah */
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    box-shadow: 0 2px 5px rgba(255, 71, 87, 0.4);
+    animation: pulse-red 2s infinite;
+}
+
+/* Animasi Berkedip Halus */
+@keyframes pulse-red {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(255, 71, 87, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+}
+
+/* Highlight baris baru (opsional: background agak kuning) */
+tr.is-new-row td {
+    background-color: #fffbf0 !important; /* Kuning sangat muda */
+}
+/* Pastikan sticky column tetap menyesuaikan warnanya */
+tr.is-new-row td:nth-child(1) {
+    background-color: #fffbf0 !important;
+}
+
+/* === PEMBATAS MENU USER (GARIS PEMISAH) === */
+.user-menu {
+    /* Membuat garis tipis transparan di bagian atas */
+    border-top: 1px solid rgba(255, 255, 255, 0.15); 
+    
+    /* Memberi jarak agar garis tidak mepet */
+    margin-top: 15px; 
+    padding-top: 15px;
+}
+
+    /* Base Style untuk Kotak Widget */
+    .small-box {
+        border-radius: 0.25rem;
+        position: relative;
+        display: block;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        color: #fff !important; /* Memaksa teks jadi putih */
+        overflow: hidden; /* Agar ikon yang dibesarkan tidak keluar kotak */
+    }
+
+    /* Bagian Konten (Angka & Judul) */
+    .small-box .inner {
+        padding: 15px;
+    }
+    .small-box h3 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin: 0 0 5px 0;
+        white-space: nowrap;
+        padding: 0;
+    }
+    .small-box p {
+        font-size: 1rem;
+        margin-bottom: 0;
+    }
+
+    /* Bagian Ikon Besar di Kanan */
+    .small-box .icon {
+        position: absolute;
+        top: -10px;
+        right: 10px;
+        z-index: 0;
+        font-size: 90px;
+        color: rgba(0, 0, 0, 0.15); /* Transparan hitam */
+        transition: all 0.3s linear;
+    }
+    
+    /* Efek Hover pada Ikon */
+    .small-box:hover .icon {
+        font-size: 95px;
+        transform: scale(1.1);
+    }
+
+    /* Bagian Footer (View More) */
+    .small-box-footer {
+        position: relative;
+        text-align: center;
+        padding: 5px 0;
+        color: #fff;
+        color: rgba(255,255,255,0.8);
+        display: block;
+        z-index: 10;
+        background: rgba(0,0,0,0.1); /* Latar belakang agak gelap */
+        text-decoration: none;
+        transition: background 0.3s;
+    }
+    .small-box-footer:hover {
+        color: #fff;
+        background: rgba(0,0,0,0.15);
+        text-decoration: none;
+    }
+
+    /* Warna Background Spesifik */
+    .bg-info { background-color: #17a2b8 !important; }
+    .bg-success { background-color: #28a745 !important; }
+    .bg-warning { background-color: #ffc107 !important; color: #1f2d3d !important; } /* Teks hitam untuk kuning agar terbaca */
+    .bg-danger { background-color: #dc3545 !important; }
+    
+    /* Khusus bg-warning, override text color putih jika ingin tetap hitam, 
+       tapi jika ingin putih seperti gambar contoh, hapus override color di .bg-warning di atas */
+    .bg-warning h3, .bg-warning p { color: #fff; } 

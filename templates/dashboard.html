@@ -3,10 +3,224 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-<div class="dashboard-container">
-  <div class="dashboard-text">
-    <h1>Dashboard</h1>
-    <p>Selamat datang di Dashboard, {{ user.nama }}. Silakan pilih menu di samping.</p>
-  </div>
+
+<div class="container-fluid p-4">
+
+    <div class="row mb-3 align-items-center dashboard-container" style="min-height: 150px; position: relative;">
+        <div class="col-md-8 z-index-2"> 
+             <h1 class="h3 mb-2 text-gray-800">
+                <span id="greeting-text">Halo</span>, <strong>{{ user.nama }}</strong>! 👋
+             </h1>
+            <p class="mb-4 text-gray-600" style="font-size: 1.05em;">
+                Siap untuk produktif hari ini? Berikut adalah pantauan data operasional terkini di wilayah <strong>Telkom Magelang</strong>.
+            </p>
+        </div>
+        
+        <div class="col-md-4">
+             </div>
+    </div>
+
+    <div class="row"> 
+        
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-info">
+                <div class="inner">
+                    <h3><span id="live-total">{{ total }}</span></h3>
+                    
+                    <p style="margin-bottom: 0;">Total Order</p>
+                    <small style="font-size: 12px; color: rgba(255,255,255,0.8);">
+                        <i class="fas fa-clock"></i> Update: {{ last_sync }}
+                    </small>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <a href="{{ url_for('kendala_master') }}" class="small-box-footer">
+                    Lihat Semua Data <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-success">
+                <div class="inner">
+                    <h3><span id="live-done">{{ done }}</span></h3>
+                    <p>Done TATI</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <a href="{{ url_for('kendala_master', feedback='DONE TATI') }}" class="small-box-footer">
+                    Filter Data Selesai <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-warning">
+                <div class="inner">
+                    <h3><span id="live-pending">{{ pending }}</span></h3>
+                    <p>Perlu Tindakan</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <a href="{{ url_for('kendala_master') }}" class="small-box-footer">
+                    Cek Kendala <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-danger">
+                <div class="inner">
+                    <h3><span id="live-unsc">{{ unsc }}</span></h3>
+                    <p>UNSC</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-archive"></i>
+                </div>
+                <a href="{{ url_for('kendala_master', feedback='UNSC') }}" class="small-box-footer">
+                    Proses Arsip Data <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
 </div>
+
+<style>
+    /* 1. PERBAIKAN LAYOUT GRID (Agar Menyamping) */
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-right: -10px;
+        margin-left: -10px;
+    }
+
+    .col-lg-3 {
+        position: relative;
+        width: 100%;
+        padding-right: 10px;
+        padding-left: 10px;
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 992px) { .col-lg-3 { flex: 0 0 50%; max-width: 50%; } }
+    @media (max-width: 576px) { .col-lg-3 { flex: 0 0 100%; max-width: 100%; } }
+
+    /* 2. STYLE KARTU COMPACT */
+    .small-box {
+        border-radius: 0.5rem;
+        position: relative;
+        display: block;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        color: #fff !important;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .small-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        text-decoration: none;
+    }
+
+    .small-box .inner {
+        padding: 15px;
+    }
+
+    .small-box h3 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin: 0 0 5px 0;
+        white-space: nowrap;
+    }
+
+    .small-box p {
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 2px;
+    }
+
+    .small-box .icon {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        z-index: 0;
+        font-size: 70px;
+        color: rgba(0, 0, 0, 0.15);
+        transition: all 0.3s linear;
+    }
+
+    .small-box:hover .icon { transform: scale(1.1); }
+
+    .small-box-footer {
+        position: relative;
+        text-align: center;
+        padding: 5px 0;
+        color: rgba(255, 255, 255, 0.9);
+        display: block;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 13px;
+    }
+    
+    .small-box-footer:hover { color: #fff; background: rgba(0, 0, 0, 0.25); }
+    
+    .bg-info { background-color: #17a2b8 !important; }
+    .bg-success { background-color: #28a745 !important; }
+    .bg-warning { background-color: #ffc107 !important; }
+    .bg-danger { background-color: #dc3545 !important; }
+    
+    .dashboard-container {
+        padding: 10px 20px;
+    }
+</style>
+
+<script>
+    // 1. Fungsi Sapaan Waktu (Pagi/Siang/Sore)
+    document.addEventListener('DOMContentLoaded', function() {
+        const hour = new Date().getHours();
+        const greetingElement = document.getElementById('greeting-text');
+        let greeting = 'Halo';
+
+        if (hour >= 4 && hour < 11) {
+            greeting = 'Selamat Pagi';
+        } else if (hour >= 11 && hour < 15) {
+            greeting = 'Selamat Siang';
+        } else if (hour >= 15 && hour < 18) {
+            greeting = 'Selamat Sore';
+        } else {
+            greeting = 'Selamat Malam';
+        }
+
+        if(greetingElement) greetingElement.innerText = greeting;
+    });
+
+    // 2. Fungsi Update Statistik Real-time
+    function updateDashboardStats() {
+        fetch('/api/dashboard_stats')
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) return;
+
+                document.getElementById('live-total').innerText = data.total;
+                document.getElementById('live-done').innerText = data.done;
+                document.getElementById('live-pending').innerText = data.pending;
+                document.getElementById('live-unsc').innerText = data.unsc;
+            })
+            .catch(err => console.error("Gagal update stats:", err));
+    }
+
+    // Jalankan setiap 15 detik
+    setInterval(updateDashboardStats, 15000);
+</script>
+
 {% endblock %}

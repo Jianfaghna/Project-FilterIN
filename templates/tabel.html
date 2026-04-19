@@ -67,7 +67,26 @@
           {% else %}
               <span class="disabled">Next</span>
           {% endif %}
-      </div>
+
+          <div style="display: inline-flex; align-items: center; gap: 5px; margin-left: 15px; border-left: 1px solid #ccc; padding-left: 15px;">
+              <span style="font-size: 13px; color: #555;">Ke Hal:</span>
+              <input type="number" id="jumpPageInput" min="1" max="{{ pagination.total_pages }}" 
+                     style="width: 50px; padding: 4px; border: 1px solid #ccc; border-radius: 4px; text-align: center;"
+                     onkeypress="if(event.key === 'Enter') jumpToPage()">
+              <button onclick="jumpToPage()" style="padding: 4px 10px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Go</button>
+          </div>
+          
+          <script>
+              function jumpToPage() {
+                  var page = document.getElementById('jumpPageInput').value;
+                  if (page) {
+                      var url = new URL(window.location.href);
+                      url.searchParams.set('p', page);
+                      window.location.href = url.toString();
+                  }
+              }
+          </script>
+          </div>
   </div>
   {% endif %}
   </div>
